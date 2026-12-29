@@ -65,6 +65,6 @@ Quando a criança é levada ou mantida em outro país em violação ao direito d
 
 A adoção internacional de criança que vive no Brasil só ocorre depois de esgotadas as possibilidades de adoção por família residente aqui. Brasileiros que moram no exterior têm preferência sobre estrangeiros, e as autoridades centrais participam do procedimento.
 
-## O que o escritório faz
+## O que o escritório faz em casos de família entre países
 
 O escritório analisa a situação da família nos países envolvidos, orienta sobre registros e documentos e conduz as medidas no Brasil. Providências em outro país são coordenadas com profissional habilitado no local.

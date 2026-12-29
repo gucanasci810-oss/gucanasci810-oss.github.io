@@ -36,10 +36,10 @@ A turma apontou outros dois problemas no caso: o juiz não deixou o devedor comp
 
 ## Então toda intimação por WhatsApp é inválida?
 
-Não dá para afirmar isso. Há três cuidados na leitura da decisão.
+Não. A decisão da Quarta Turma do STJ divulgada em dezembro de 2026 afasta a intimação feita só por WhatsApp como base para prender o devedor de pensão, mas não torna inválida toda intimação por aplicativo. Há três limites:
 
-- Ela trata da intimação que serve de base para a **prisão**. Não anulou a dívida nem a cobrança.
-- Ela não tem efeito obrigatório para todos os processos do país.
+- A decisão trata da intimação que serve de base para a **prisão**. Não anulou a dívida nem a cobrança.
+- A decisão não tem efeito obrigatório para todos os processos do país.
 - O próprio STJ já decidiu de outro modo. Em setembro de 2026, a mesma Quarta Turma manteve uma prisão após intimação por WhatsApp, por entender que o devedor sabia claramente da cobrança e não demonstrou prejuízo.
 
 Em dezembro de 2026, a Terceira Turma também aceitou a comunicação por edital, usada quando a pessoa não é encontrada, depois de esgotadas as tentativas razoáveis de localização.
@@ -79,7 +79,7 @@ Se o processo existir, reúna:
 
 Justificar o atraso não reduz o valor da pensão. Quando a renda mudou de forma duradoura, a redução precisa ser pedida em ação própria. Até que haja nova decisão, vale o valor fixado.
 
-## O que ainda não está definido?
+## Prisão por pensão e WhatsApp: o que o STJ ainda não definiu?
 
 O STJ ainda tem decisões em sentidos diferentes sobre o peso da ciência do devedor quando a intimação não foi pessoal. Por isso, quem cobra não deve contar apenas com a mensagem, e quem deve não pode presumir que ela não vale.
 

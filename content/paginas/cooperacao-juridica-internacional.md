@@ -69,6 +69,6 @@ Alguns temas são exclusivos do Brasil, como ações sobre imóveis situados no 
 
 Dois pontos devem ser definidos por escrito: qual lei se aplica e onde os conflitos serão resolvidos. Na falta de escolha válida, a lei brasileira aponta para o país onde a obrigação se constituiu e considera o contrato firmado onde reside quem fez a proposta. Essa regra surpreende quem negocia a distância. O alcance da escolha de lei pelas partes tem discussão própria e merece análise antes da assinatura.
 
-## O que o escritório faz
+## O que o escritório faz em cartas rogatórias e cooperação internacional
 
 O escritório avalia onde a ação pode ser proposta, organiza documentos para cartas rogatórias e pedidos de cooperação e conduz a parte brasileira do processo. Também pode apoiar, no Brasil, advogados estrangeiros que precisem de providências locais. Os atos fora do país ficam a cargo de profissional habilitado na respectiva jurisdição.

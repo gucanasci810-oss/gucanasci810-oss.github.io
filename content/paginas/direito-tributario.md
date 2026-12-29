@@ -1,6 +1,6 @@
 ---
 slug: direito-tributario
-title: Execução fiscal, ITCMD, ITBI e impostos | Gustavo Camargo
+title: Advogado para execução fiscal e ITCMD | Gustavo Camargo
 h1: Direito Tributário
 description: Orientação sobre execução fiscal, dívida ativa, transação, ITCMD, ITBI, restituição de tributos e reforma tributária para pessoas e pequenas empresas.
 area: tributario
@@ -9,6 +9,8 @@ updated: 2026-12-28
 faq:
   - p: Recebi uma execução fiscal. Qual é o prazo para agir?
     r: A lei dá cinco dias, a partir da citação, para pagar ou garantir a dívida. Os embargos têm prazo de 30 dias, contado do depósito, da juntada da fiança ou do seguro garantia, ou da intimação da penhora. Alguns problemas podem ser apontados sem garantia, por meio da exceção de pré-executividade.
+  - p: Minha conta foi bloqueada em uma execução fiscal. Qual é o prazo para pedir o desbloqueio?
+    r: Depois de intimado do bloqueio, o devedor tem cinco dias para provar ao juiz que o dinheiro é protegido por lei ou que o valor bloqueado passou do devido, conforme o artigo 854 do Código de Processo Civil. Separe extratos e comprovantes da origem do dinheiro.
   - p: Dívida com imposto prescreve?
     r: Sim. O prazo para cobrar é de cinco anos a partir da constituição definitiva do crédito. Ele pode ser interrompido por vários atos, e a lista foi ampliada em setembro de 2026 pela Lei Complementar 236. Por isso, contar cinco anos do vencimento nem sempre dá a resposta certa.
   - p: Parcelar a dívida atrapalha uma defesa futura?
@@ -24,6 +26,8 @@ faq:
 fontes:
   - nome: Código Tributário Nacional (Lei 5.172/1966)
     url: https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm
+  - nome: Código de Processo Civil (Lei 13.105/2015), art. 854
+    url: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm
   - nome: Lei de Execução Fiscal (Lei 6.830/1980)
     url: https://www.planalto.gov.br/ccivil_03/leis/l6830.htm
   - nome: Lei da Transação Tributária (Lei 13.988/2020)
@@ -57,7 +61,7 @@ O serviço é jurídico. A escrituração, a emissão de guias e as declaraçõe
 
 ## Recebi uma execução fiscal: o que fazer?
 
-A execução fiscal é o processo usado por União, estados e municípios para cobrar dívidas inscritas em dívida ativa. O primeiro passo é anotar a data em que a citação chegou e localizar o número do processo e da certidão de dívida ativa.
+Quem recebe a citação de uma execução fiscal tem cinco dias para pagar ou garantir a dívida. Depois da garantia, o prazo para se defender por embargos é de 30 dias. A execução fiscal é o processo usado por União, estados e municípios para cobrar dívidas inscritas em dívida ativa. O primeiro passo é anotar a data em que a citação chegou e localizar o número do processo e da certidão de dívida ativa.
 
 Em seguida, a análise deve responder a algumas perguntas:
 

@@ -3,7 +3,7 @@ import fs from 'node:fs'; import path from 'node:path'; import matter from 'gray
 const erros = [], avisos = [], andar = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? andar(path.join(d, e.name)) : [path.join(d, e.name)]);
 const arqs = andar('docs'), existe = (u) => { const p = decodeURI(u.split(/[?#]/)[0]); return p === '/' || ['', '.html'].some((x) => fs.existsSync('docs' + p + x) && fs.statSync('docs' + p + x).isFile()); };
 const titulos = new Map();
-for (const f of arqs.filter((x) => x.endsWith('.html') && !x.endsWith('artigos/index.html'))) {
+for (const f of arqs.filter((x) => x.endsWith('.html') && (x === path.join('docs', 'index.html') || !x.endsWith('index.html')))) {
   const h = fs.readFileSync(f, 'utf8');
   for (const [, u] of h.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!existe(u)) erros.push(`${f}: link quebrado ${u}`);
   for (const [, u] of h.matchAll(/href="#([^"]+)"/g)) if (!h.includes(`id="${u}"`)) erros.push(`${f}: âncora ausente #${u}`);
@@ -25,4 +25,7 @@ for (const d of ['paginas', 'artigos']) for (const f of fs.readdirSync('content/
   if (x.date && new Date(x.date) > Date.now() + 864e5) erros.push(`${n}: data futura`);
   const m = raw.match(proib); if (m && !(x.area === 'tributario' && /desconto/i.test(m[0]))) avisos.push(`${n}: termo sensível para a OAB: "${m[0]}"`);
 }
+const { S } = await import('./config.mjs'), pol = fs.readFileSync('content/paginas/politica-de-privacidade.md', 'utf8');
+if (S.medicao.ga4 && (/não usa cookies/i.test(pol) || !/Google Analytics/.test(pol))) erros.push('GA4 ligado, mas a política de privacidade não descreve os cookies');
+if (S.medicao.origem && !/página de onde você clicou/.test(pol)) erros.push('origem ligada, mas a política de privacidade não a descreve');
 avisos.forEach((a) => console.log('AVISO', a)); erros.forEach((e) => console.log('ERRO', e)); console.log(`${erros.length} erros, ${avisos.length} avisos`); process.exit(erros.length ? 1 : 0);

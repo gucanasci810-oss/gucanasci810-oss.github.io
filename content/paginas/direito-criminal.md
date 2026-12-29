@@ -1,6 +1,6 @@
 ---
 slug: direito-criminal
-title: Prisão, inquérito e defesa criminal | Gustavo Camargo
+title: "Advogado criminal: prisão e custódia | Gustavo Camargo"
 h1: Direito Criminal
 description: O que fazer quando alguém é preso, como funciona a audiência de custódia, o inquérito, a ação penal, o habeas corpus e as medidas protetivas.
 area: criminal

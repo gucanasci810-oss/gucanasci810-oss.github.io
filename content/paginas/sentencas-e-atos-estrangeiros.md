@@ -67,7 +67,7 @@ O mérito não é julgado de novo. A discussão se limita a esses pontos.
 
 ## O que o STJ não pode homologar?
 
-Decisões sobre assuntos que só a Justiça brasileira pode julgar. É o caso de ações sobre imóveis situados no Brasil e da partilha, em inventário, de bens que estão aqui. Se uma sentença estrangeira de divórcio ou de herança distribui bens no Brasil, essa parte merece análise separada.
+O STJ não pode homologar decisões estrangeiras sobre assuntos que só a Justiça brasileira pode julgar. É o caso de ações sobre imóveis situados no Brasil e da partilha, em inventário, de bens que estão aqui. Se uma sentença estrangeira de divórcio ou de herança distribui bens no Brasil, essa parte merece análise separada.
 
 ## Quais documentos costumam ser necessários?
 
@@ -79,6 +79,6 @@ Decisões sobre assuntos que só a Justiça brasileira pode julgar. É o caso de
 
 A lista final depende do caso. Há orientação sobre apostila e tradução em [documentos internacionais](/documentos-internacionais).
 
-## O que o escritório faz
+## O que o escritório faz na homologação de sentença estrangeira
 
 O escritório lê a decisão, indica se o caminho é o STJ ou o cartório, organiza a documentação e pode conduzir o pedido no Brasil. A obtenção de cópias ou certidões em tribunal estrangeiro, quando exige representação local, é coordenada com profissional habilitado naquele país.

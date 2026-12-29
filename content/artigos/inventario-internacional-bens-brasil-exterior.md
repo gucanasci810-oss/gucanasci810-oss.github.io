@@ -51,7 +51,7 @@ Já para bens situados no exterior, o STJ entende que a lei brasileira não rege
 
 ## Os bens de fora contam para equilibrar a partilha no Brasil?
 
-Esse ponto está em disputa. Imagine, em exemplo hipotético, que um filho recebeu sozinho o imóvel no exterior e pede metade dos bens no Brasil. O irmão pode pedir compensação?
+Ainda não há resposta única: em 2026, duas turmas do STJ divergiram sobre considerar o valor dos bens no exterior para igualar as cotas dos herdeiros no Brasil. Imagine, em exemplo hipotético, que um filho recebeu sozinho o imóvel no exterior e pede metade dos bens no Brasil. O irmão pode pedir compensação?
 
 Em 2026, duas turmas do STJ deram respostas diferentes:
 

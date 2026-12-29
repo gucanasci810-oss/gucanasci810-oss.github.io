@@ -70,7 +70,7 @@ Alguns países têm autorizações para quem abre empresa ou investe. As condiç
 
 O artigo [como escolher o visto para morar no exterior](/artigos/como-escolher-visto-para-morar-no-exterior) detalha essa comparação.
 
-## O que o escritório faz
+## O que o escritório faz em vistos e residência na Europa
 
 O escritório analisa o seu objetivo, compara categorias com base na regra oficial atual, organiza os documentos brasileiros e aponta riscos. Quando o procedimento exige representação no país de destino, o trabalho é coordenado com profissional habilitado no local. A concessão do visto depende da autoridade estrangeira e não pode ser garantida.
 

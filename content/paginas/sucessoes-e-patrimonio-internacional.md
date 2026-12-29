@@ -66,7 +66,7 @@ O herdeiro pode agir por procurador. A procuração deve descrever os poderes co
 
 Sim. Testamento, doação e escolha do regime de bens podem reduzir conflitos, desde que pensados para cada país onde há patrimônio. Um testamento brasileiro pode não produzir em outro lugar o efeito esperado. O planejamento organiza a sucessão, mas não elimina impostos nem impede toda disputa. A parte tributária deve ser examinada nos dois países.
 
-## O que o escritório faz
+## O que o escritório faz em inventários com bens em mais de um país
 
 O trabalho começa pelo levantamento de bens, herdeiros, regime de casamento, último domicílio e documentos disponíveis. A partir dele, define-se o que será feito no Brasil e o que depende de outro país. O escritório pode conduzir o inventário brasileiro e coordenar as informações com os profissionais estrangeiros.
 

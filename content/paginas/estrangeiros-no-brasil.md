@@ -65,6 +65,6 @@ Certidões estrangeiras de nascimento, casamento ou divórcio em regra precisam 
 
 A Lei de Migração assegura, em igualdade com os nacionais, o direito à vida, à liberdade, à segurança e à propriedade. Prevê ainda acesso à saúde, à educação pública e à Justiça, abertura de conta bancária e permanência no país enquanto o pedido de residência estiver pendente.
 
-## O que o escritório faz
+## O que o escritório faz para estrangeiros no Brasil
 
 O escritório orienta sobre a hipótese de residência, confere a documentação, revisa contratos de compra de imóvel e prepara procurações. A decisão sobre residência ou naturalização é da autoridade brasileira competente, e nenhum resultado pode ser garantido.

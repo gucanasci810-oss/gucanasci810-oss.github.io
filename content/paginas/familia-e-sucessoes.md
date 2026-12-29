@@ -1,12 +1,16 @@
 ---
 slug: familia-e-sucessoes
-title: Divórcio, guarda, pensão e inventário | Gustavo Camargo
+title: "Advogado de família: divórcio e inventário | Gustavo Camargo"
 h1: Família e Sucessões
 description: Como funcionam divórcio em cartório ou na Justiça, guarda, pensão alimentícia, união estável, inventário e testamento. Atendimento online.
 area: familia
 resumo: O divórcio pode ser feito em cartório quando há acordo, inclusive com filhos menores, desde que guarda, convivência e pensão já tenham sido resolvidas na Justiça. O inventário também pode ser feito em cartório quando os herdeiros concordam, com regras próprias se houver testamento ou menor de idade. Sem acordo, os dois seguem pela via judicial, e em qualquer caminho a presença de advogado é obrigatória.
 updated: 2026-12-28
 faq:
+  - p: Posso me divorciar se o outro não quiser assinar?
+    r: Sim. O divórcio não depende da concordância do outro, mas sem acordo o pedido é feito na Justiça. Em 2025, a Terceira Turma do STJ admitiu que o juiz decrete o divórcio logo no início do processo, enquanto partilha, guarda e pensão continuam em discussão.
+  - p: A dívida de quem morreu passa para os herdeiros?
+    r: A dívida é paga com a herança. Antes da partilha, os bens deixados respondem por ela. Depois da partilha, cada herdeiro responde na proporção do que recebeu, conforme o artigo 1.997 do Código Civil.
   - p: Quem tem filho menor pode se divorciar em cartório?
     r: Pode, desde que o casal comprove que guarda, convivência e pensão dos filhos já foram decididas na Justiça. Essa possibilidade foi incluída na Resolução CNJ 35/2007 pela Resolução 571/2024. Se essas questões ainda não foram resolvidas, é preciso passar primeiro pelo Judiciário.
   - p: É preciso esperar algum tempo separado para pedir o divórcio?
@@ -34,6 +38,8 @@ fontes:
     url: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5562994&numeroProcesso=1167478&classeProcesso=RE&numeroTema=1053
   - nome: STF, Tema 809 (herança na união estável)
     url: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=4744004&numeroProcesso=878694&classeProcesso=RE&numeroTema=809
+  - nome: "STJ, REsp 2189143, Terceira Turma, julgado em 18/03/2025 (divórcio no início do processo)"
+    url: https://processo.stj.jus.br/processo/revista/inteiroteor/?num_registro=202403554197&dt_publicacao=21%2F03%2F2025
   - nome: STJ, Súmulas (Súmula 358)
     url: https://scon.stj.jus.br/docs_internet/jurisprudencia/tematica/download/SU/Verbetes/VerbetesSTJ.pdf
   - nome: Lei paulista do ITCMD (Lei 10.705/2000)

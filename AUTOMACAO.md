@@ -11,11 +11,12 @@ Uma execução por dia. Resultado esperado: no máximo UM rascunho novo, bom e c
 6. **Validar.** `node build.mjs && node check.mjs`. Com erro, corrigir; se persistir, não publicar. AVISO de termo sensível precisa ser resolvido ou justificado.
 7. **Guardar o rascunho.** Criar a branch `rascunho/<slug>`, commit só de `content/` (mensagem `Artigo: <título>`) e push dessa branch. Nada vai para a `main` nesta etapa. Nunca alterar visual, páginas de área, configuração ou artigos assinados pelo advogado (sem `ia: true`).
 8. **Pedir o ok.** Mostrar ao advogado o título, o texto completo e as fontes, em até uma tela de explicação, com o que merece conferência. Encerrar com a pergunta se pode publicar. Sem pauta boa, dizer isso em uma frase.
-9. **Publicar só depois do sim dele, na conversa.** Aplicar os ajustes pedidos, juntar o artigo à `main`, rodar `node build.mjs && node check.mjs`, commit de `content/` e `docs/`, push na `main`, apagar a branch do rascunho e informar o link.
+9. **Publicar só depois do sim dele, na conversa.** Começar com `git pull --rebase origin main`. Aplicar os ajustes pedidos, juntar o artigo à `main`, rodar `node build.mjs && node check.mjs`, commit de `content/` e `docs/`, push na `main`, apagar a branch do rascunho e informar o link.
 
 ## Temas pendentes (atualizar o artigo quando mudar)
 
 - Tema 1.443 do STJ, locação por aplicativo em condomínio: `airbnb-condominio-tema-1443-stj`
 - Cidadania italiana, resposta do Tribunal de Justiça da UE: `/cidadania-europeia` (avisar o advogado, é página fixa)
+- Tema 1.466 do STJ, retenção de até 50% no distrato: `/imobiliario-e-contratos` (avisar o advogado)
 - ITCMD em São Paulo e transação da PGFN com adesão até 29/01/2027: `/direito-tributario` (avisar o advogado)
 - Audiência de custódia por vídeo, ADIs contra a Lei 15.358/2026: `/direito-criminal` (avisar o advogado)

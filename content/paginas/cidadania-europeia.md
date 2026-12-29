@@ -43,7 +43,7 @@ A lei prevê exceções. As principais são:
 - pai, mãe, avô ou avó que tenha, ou tivesse ao morrer, exclusivamente a cidadania italiana;
 - pai ou mãe que tenha residido na Itália por dois anos seguidos, depois de adquirir a cidadania e antes do nascimento do filho.
 
-### O que os tribunais decidiram
+### Cidadania italiana: o que os tribunais decidiram em 2026
 
 Em abril de 2026, a Corte Constitucional italiana rejeitou questionamentos contra a reforma (sentença 63/2026). Em julho, ao analisar outros casos, enviou ao Tribunal de Justiça da União Europeia uma pergunta sobre a compatibilidade da regra com o direito europeu (ordinanza 147/2026). Enquanto a resposta não vem, a restrição continua em vigor.
 
@@ -67,7 +67,7 @@ Pedidos administrativos pendentes na data da mudança seguem a lei anterior.
 
 Espanha, Alemanha, França e outros países têm leis próprias. O escritório pode pesquisar a regra vigente a partir da história da família, sem presumir que o critério italiano ou português se repita.
 
-## O que o escritório faz
+## O que o escritório faz em pedidos de cidadania europeia
 
 O escritório examina a linha familiar, confere certidões, aponta divergências, orienta sobre retificações no Brasil e organiza a documentação. Pedidos e ações em outro país são coordenados com profissional habilitado no local. A decisão é da autoridade estrangeira, e o resultado não pode ser garantido.
 

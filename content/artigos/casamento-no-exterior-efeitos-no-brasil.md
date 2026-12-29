@@ -35,7 +35,7 @@ fontes:
 
 ## O casamento já é válido ou só passa a valer com o registro?
 
-São duas perguntas diferentes. A validade depende da lei do lugar onde o casamento foi celebrado. O Conselho Nacional de Justiça (CNJ) trata como autênticos os casamentos feitos por autoridade estrangeira conforme a lei local, desde que não ofendam a soberania, a ordem pública e os bons costumes.
+O casamento feito no exterior já é válido se seguiu a lei do lugar da celebração. O registro no Brasil não cria o casamento: serve para que ele produza todos os efeitos aqui. O Conselho Nacional de Justiça (CNJ) trata como autênticos os casamentos feitos por autoridade estrangeira conforme a lei local, desde que não ofendam a soberania, a ordem pública e os bons costumes.
 
 O registro no Brasil, chamado de traslado ou transcrição, serve para dar publicidade e permitir que o casamento produza todos os efeitos aqui. Sem ele, a pessoa pode aparecer como solteira nos documentos brasileiros. Isso costuma gerar problemas ao comprar imóvel, abrir inventário, mudar o sobrenome ou pedir o divórcio.
 

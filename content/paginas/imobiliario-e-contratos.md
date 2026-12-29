@@ -1,14 +1,14 @@
 ---
 slug: imobiliario-e-contratos
-title: Imóveis, distrato, usucapião e contratos | Gustavo Camargo
+title: "Advogado imobiliário: distrato e usucapião | Gustavo Camargo"
 h1: Imobiliário e Contratos
 description: Compra e venda, distrato de imóvel na planta, atraso de obra, usucapião, regularização, locação e revisão de contratos. O que conferir antes de assinar.
 area: imobiliario
-resumo: A propriedade de um imóvel só passa ao comprador com o registro no Cartório de Registro de Imóveis, e por isso contrato e escritura não encerram a compra. Quem desiste de um imóvel na planta tem direito a receber parte do que pagou, com descontos limitados por lei. Se a obra atrasar além da tolerância contratada, o comprador pode desfazer o negócio com devolução integral ou manter o contrato e receber indenização.
+resumo: A propriedade de um imóvel só passa ao comprador com o registro no Cartório de Registro de Imóveis, e por isso contrato e escritura não encerram a compra. Quem desiste de um imóvel na planta tem direito a receber parte do que pagou, com descontos limitados por lei e, em parte, ainda discutidos no STJ. Se a obra atrasar além da tolerância contratada, o comprador pode desfazer o negócio com devolução integral ou manter o contrato e receber indenização.
 updated: 2026-12-28
 faq:
   - p: Quanto a construtora pode reter se eu desistir do imóvel na planta?
-    r: Nos contratos sujeitos à Lei 13.786/2018, a multa pode chegar a 25% do valor pago, ou a 50% quando o empreendimento tem patrimônio de afetação. A comissão de corretagem também pode ser descontada. Se a unidade já foi entregue ao comprador, há outros descontos, como condomínio e uso do imóvel.
+    r: Nos contratos sujeitos à Lei 13.786/2018, a multa pode chegar a 25% do valor pago. Se o empreendimento tem patrimônio de afetação, a lei admite até 50%, mas em 2026 há decisão do STJ que reduziu a retenção para 25% e outra que validou os 50%. O Tema 1.466, ainda não julgado, vai definir a questão. A comissão de corretagem também pode ser descontada. Se a unidade já foi entregue ao comprador, há outros descontos, como condomínio e uso do imóvel.
   - p: Quanto tempo a entrega da obra pode atrasar?
     r: O contrato pode prever tolerância de até 180 dias corridos, desde que a cláusula seja clara e destacada. Depois disso, se não tiver causado o atraso, o comprador pode desfazer o contrato e receber tudo o que pagou, além da multa contratual, ou manter a compra e receber indenização.
   - p: Existe direito de arrependimento na compra de imóvel na planta?
@@ -34,6 +34,10 @@ fontes:
     url: https://www.planalto.gov.br/ccivil_03/leis/l8245.htm
   - nome: STJ, Súmulas (Súmula 543)
     url: https://scon.stj.jus.br/docs_internet/jurisprudencia/tematica/download/SU/Verbetes/VerbetesSTJ.pdf
+  - nome: "STJ, REsp 2248693, Terceira Turma, julgado em 10/12/2026"
+    url: https://processo.stj.jus.br/processo/revista/inteiroteor/?num_registro=202504479272&dt_publicacao=14%2F12%2F2026
+  - nome: "STJ, AREsp 3161983, Quarta Turma, julgado em 12/08/2026"
+    url: https://processo.stj.jus.br/processo/revista/inteiroteor/?num_registro=202600231961&dt_publicacao=17%2F08%2F2026
   - nome: STF, Tema 815 (usucapião urbana e tamanho do lote)
     url: https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=2215877&numeroProcesso=422349&classeProcesso=RE&numeroTema=815
 ---
@@ -54,23 +58,25 @@ Para imóveis acima de 30 salários mínimos, a escritura pública é a regra, s
 
 ## Distrato de imóvel na planta: quanto recebo de volta?
 
-Quando a iniciativa ou a causa é do comprador, a lei permite descontos sobre o que foi pago diretamente à incorporadora.
+Quem desiste de um imóvel na planta recebe de volta o que pagou à incorporadora, menos a corretagem e uma multa de até 25% do valor pago. A lei admite multa de até 50% se a obra tiver patrimônio de afetação, mas esse percentual está em discussão no STJ. Patrimônio de afetação é a separação entre os bens daquela obra e o restante do patrimônio da empresa. Esses limites valem para contratos assinados depois da Lei 13.786/2018.
 
 | Ponto | Sem patrimônio de afetação | Com patrimônio de afetação |
 | --- | --- | --- |
-| Multa máxima | 25% do valor pago | 50% do valor pago |
+| Multa máxima | 25% do valor pago | Até 50% na lei; em discussão no STJ |
 | Corretagem | Pode ser descontada | Pode ser descontada |
 | Prazo de devolução | Parcela única, após 180 dias do desfazimento | Até 30 dias após o habite-se |
 
 Se a unidade for revendida antes desses prazos, o valor deve ser devolvido em até 30 dias da revenda. A multa não é cobrada quando o comprador apresenta um substituto aceito pela incorporadora.
 
-Patrimônio de afetação é a separação entre os bens daquela obra e o restante do patrimônio da empresa. A informação consta dos documentos do empreendimento.
+Para saber se a obra tem patrimônio de afetação, consulte os documentos do empreendimento.
+
+As turmas do STJ não decidem do mesmo modo sobre os 50%. Em agosto de 2026, a Quarta Turma validou uma cláusula com essa retenção. Em dezembro de 2026, a Terceira Turma manteve a redução para 25% em um contrato de consumo, por considerar a multa abusiva. O tribunal vai fixar uma orientação única no Tema 1.466. Até lá, o contrato, a informação dada ao comprador e a data da assinatura pesam na análise.
 
 Esses limites vieram com a Lei 13.786/2018. O STJ tem decidido que ela não alcança contratos assinados antes de sua vigência. Para eles, nas relações de consumo, a referência é a Súmula 543, que prevê devolução parcial quando o comprador dá causa ao fim do contrato e integral quando a culpa é exclusiva da construtora. A compra de lote segue outra regra, com descontos calculados de forma diferente.
 
 ## A obra atrasou: o que posso pedir?
 
-Primeiro, verifique no contrato a data prevista para a conclusão e a cláusula de tolerância. Passado o prazo tolerado, e se o atraso não foi causado pelo comprador, há dois caminhos:
+Se a obra de um imóvel na planta passar da data do contrato e da tolerância, que pode ser de até 180 dias corridos quando prevista de forma clara e destacada, o comprador que não causou o atraso pode escolher entre dois caminhos (Lei 4.591/1964, art. 43-A):
 
 1. **Desfazer o contrato.** A incorporadora deve devolver todos os valores pagos e a multa contratual em até 60 dias, com correção.
 2. **Manter o contrato.** O comprador em dia recebe, na entrega, indenização de 1% do valor pago por mês de atraso, calculada proporcionalmente aos dias.

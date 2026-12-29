@@ -72,6 +72,6 @@ A ordem pode mudar conforme o país. Seguir essa conferência reduz o risco de p
 
 A procuração deve indicar com precisão os poderes, o país e o ato. Um modelo genérico pode ser recusado. Brasileiros no exterior podem recorrer ao consulado para lavrar procuração destinada ao Brasil.
 
-## O que o escritório faz
+## O que o escritório faz com apostila, tradução e procuração
 
 O escritório orienta sobre a sequência, confere os documentos, redige procurações e conduz pedidos de retificação no Brasil. A apostila é emitida pelo cartório, e a tradução, pelo tradutor público.
