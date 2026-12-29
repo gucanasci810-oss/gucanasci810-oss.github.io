@@ -44,7 +44,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:type" content="${tipo}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${S.nome}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${S.url}${rota}"><meta property="og:image" content="${S.url}/img/compartilhar.jpg"><meta name="twitter:card" content="summary_large_image">
 ${artigo ? `<meta property="article:published_time" content="${iso(artigo.date)}"><meta property="article:modified_time" content="${iso(artigo.updated || artigo.date)}">` : ''}
 <meta name="theme-color" content="#0b1b2b"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/icone-180.png"><link rel="alternate" type="application/rss+xml" title="Artigos" href="/feed.xml">
-<link rel="preload" href="/fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/estilo.css?v=2">
+<link rel="preload" href="/fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/estilo.css?v=3">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script></head>
 <body><a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo"><div class="larg"><a class="marca" href="/" aria-label="${S.nome}, início"><img src="/img/emblema.png" alt="" width="46" height="43"><span><b>Gustavo Camargo</b><small>Advocacia</small></span></a>
