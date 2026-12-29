@@ -16,14 +16,14 @@ const md = (t) => {
   return { html, toc };
 };
 const LOCAL = {
-  '@type': 'LegalService', '@id': S.url + '/#escritorio', name: S.nome, legalName: S.razao, url: S.url + '/', image: S.url + '/img/gustavo-camargo.jpg', logo: S.url + '/icone-512.png',
+  '@type': 'LegalService', '@id': S.url + '/#escritorio', name: S.nome, legalName: S.razao, url: S.url + '/', image: S.url + '/img/gustavo-camargo-advogado.jpg', logo: S.url + '/icone-512.png',
   telephone: S.tel, email: S.email, address: { '@type': 'PostalAddress', streetAddress: S.rua + ', ' + S.bairro, addressLocality: S.cidade, addressRegion: S.uf, postalCode: S.cep, addressCountry: 'BR' },
   areaServed: [{ '@type': 'City', name: 'Cotia' }, { '@type': 'Country', name: 'Brasil' }], availableLanguage: ['pt-BR', 'en'],
   founder: { '@id': S.url + '/#gustavo' }, sameAs: S.redes,
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Áreas de atuação', itemListElement: Object.values(AREAS).map((a) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: a.nome, url: `${S.url}/${a.slug}`, description: a.linha } })) },
 };
 const PESSOA = {
-  '@type': 'Person', '@id': S.url + '/#gustavo', name: S.pessoa, jobTitle: 'Advogado', url: S.url + '/sobre', image: S.url + '/img/gustavo-camargo.jpg', worksFor: { '@id': S.url + '/#escritorio' },
+  '@type': 'Person', '@id': S.url + '/#gustavo', name: S.pessoa, jobTitle: 'Advogado', url: S.url + '/sobre', image: S.url + '/img/gustavo-camargo-advogado.jpg', worksFor: { '@id': S.url + '/#escritorio' },
   identifier: { '@type': 'PropertyValue', propertyID: 'OAB/SP', value: '547.232' }, alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Universidade Paulista (UNIP)' }, { '@type': 'EducationalOrganization', name: 'EBPós' }],
   knowsLanguage: ['pt-BR', 'en', 'es', 'fr', 'it'], knowsAbout: Object.values(AREAS).map((a) => a.nome), sameAs: S.redes,
 };
@@ -41,10 +41,10 @@ const layout = ({ rota, title, description, corpo, ld = [], tipo = 'website', ar
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${S.url}${rota}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">`}
-<meta property="og:type" content="${tipo}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${S.nome}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${S.url}${rota}"><meta property="og:image" content="${S.url}/img/compartilhar.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="${tipo}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${S.nome}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${S.url}${rota}"><meta property="og:image" content="${S.url}/img/compartilhar.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 ${artigo ? `<meta property="article:published_time" content="${iso(artigo.date)}"><meta property="article:modified_time" content="${iso(artigo.updated || artigo.date)}">` : ''}
 <meta name="theme-color" content="#0b1b2b"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/icone-180.png"><link rel="alternate" type="application/rss+xml" title="Artigos" href="/feed.xml">
-<link rel="preload" href="/fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/estilo.css?v=3">
+<link rel="preload" href="/fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/estilo.css?v=4">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script></head>
 <body><a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo"><div class="larg"><a class="marca" href="/" aria-label="${S.nome}, início"><img src="/img/emblema.png" alt="" width="46" height="43"><span><b>Gustavo Camargo</b><small>Advocacia</small></span></a>
@@ -85,7 +85,7 @@ const hoje = artigos.reduce((m, a) => iso(a.updated || a.date) > m ? iso(a.updat
 
 pub('/', layout({ rota: '/', title: 'Advogado online em todo o Brasil | Gustavo Camargo', description: 'Conte o que aconteceu pelo WhatsApp. Família, criminal, imóveis, impostos e assuntos em outro país. Análise feita por advogado, com resposta por escrito.',
   ld: [LOCAL, PESSOA, { '@type': 'WebSite', '@id': S.url + '/#site', url: S.url + '/', name: S.nome, inLanguage: 'pt-BR', publisher: ref(LOCAL) }],
-  corpo: `<section class="hero"><figure><img src="/img/gustavo-camargo.webp" width="872" height="1090" alt="Gustavo Camargo, advogado, de terno azul-marinho" fetchpriority="high"><figcaption>Gustavo Camargo, ${S.oab}</figcaption></figure>
+  corpo: `<section class="hero"><figure><img src="/img/gustavo-camargo-advogado.webp" width="628" height="640" alt="Gustavo Camargo, advogado, de terno escuro e gravata vinho" fetchpriority="high"><figcaption>Gustavo Camargo, ${S.oab}</figcaption></figure>
 <div class="lado"><div><h1><span>Conte o que aconteceu.</span> <span>Um advogado analisa o seu caso.</span></h1>
 <div class="acao"><a class="botao" href="${wa(MSG)}">Contar meu caso no WhatsApp</a><p>Escreva com as suas palavras. Atendimento online no Brasil e para quem mora fora.</p></div></div>
 <nav class="atalhos" aria-label="Escrever sobre um assunto"><p>Ou comece pelo assunto:</p><ul>${ATALHOS.map(([t, d, m]) => `<li><a href="${wa(m)}"><b>${t}</b><span>${d}</span></a></li>`).join('')}</ul></nav></div></section>
@@ -104,7 +104,7 @@ pub('/servicos', layout({ rota: '/servicos', title: 'Áreas de atuação | Gusta
 
 pub('/sobre', layout({ rota: '/sobre', title: 'Gustavo Camargo, advogado | OAB/SP 547.232', description: 'Quem é Gustavo Camargo: advogado inscrito na OAB/SP sob o nº 547.232, formação, idiomas, áreas de atuação e forma de atendimento.',
   ld: [{ '@type': 'ProfilePage', url: S.url + '/sobre', mainEntity: PESSOA }, LOCAL, trilha([['Início', '/'], ['O advogado', '/sobre']])],
-  corpo: `<section class="inicio curto"><div class="larg"><div>${migalha([['Início', '/'], ['', '']])}<h1>Gustavo Camargo</h1><p class="resumo">Advogado inscrito na Ordem dos Advogados do Brasil, Seção São Paulo, sob o nº 547.232. Atende online em todo o Brasil, e presencialmente com hora marcada, em família e sucessões, criminal, imobiliário e contratos, tributário e direito internacional.</p></div><figure><img src="/img/gustavo-camargo.webp" width="872" height="1090" alt="Retrato de Gustavo Camargo"></figure></div></section>
+  corpo: `<section class="inicio curto"><div class="larg"><div>${migalha([['Início', '/'], ['', '']])}<h1>Gustavo Camargo</h1><p class="resumo">Advogado inscrito na Ordem dos Advogados do Brasil, Seção São Paulo, sob o nº 547.232. Atende online em todo o Brasil, e presencialmente com hora marcada, em família e sucessões, criminal, imobiliário e contratos, tributário e direito internacional.</p></div><figure><img src="/img/gustavo-camargo-advogado.webp" width="628" height="640" alt="Retrato de Gustavo Camargo"></figure></div></section>
 <div class="larg duas"><div class="texto"><h2>Forma de trabalho</h2><p>O escritório é individual: o advogado que analisa os documentos é o mesmo que orienta você e assina as peças.</p><p>Antes de qualquer proposta, o caso é lido com os documentos em mãos. A orientação vem por escrito, com o caminho sugerido, os riscos e o que depende de terceiros, como cartórios, juízes e órgãos públicos.</p>
 <h2>Formação</h2><ul><li>Bacharel em Direito pela Universidade Paulista (UNIP), 2026</li><li>MBA em Direito Internacional pela EBPós, 2026</li><li>Pós-graduações em Direito Tributário em andamento na Faculdade Legale</li><li>Estágio na Prefeitura de Cotia, setor de Licitações e Contratos, 2023</li></ul><h2>Idiomas</h2><p>Português, inglês fluente e espanhol, francês e italiano em nível intermediário.</p>
 <h2>Casos em outros países</h2><p>Quando o assunto depende da lei estrangeira, a parte que precisa ser praticada fora do Brasil é coordenada com profissional habilitado no país.</p><h2>Como conferir a inscrição</h2><p>A inscrição pode ser consultada no <a rel="noopener" href="https://cna.oab.org.br/">Cadastro Nacional dos Advogados</a>, da OAB, pelo nome ou pelo número 547232, seccional SP.</p></div><aside><div><h2>Áreas</h2><ul>${Object.values(AREAS).map((a) => `<li><a href="/${a.slug}">${a.nome}</a></li>`).join('')}</ul></div></aside></div>${contato('Fale com o escritório', 'Envie um resumo do caso por WhatsApp ou e-mail.', 'Olá, Dr. Gustavo. Vim pelo site.')}` }), '2026-12-28');
@@ -126,7 +126,7 @@ for (const p of paginas) {
 }
 for (const a of artigos) {
   const tr = [['Início', '/'], ['Artigos', '/artigos'], [a.h1, '/artigos/' + a.slug]];
-  const ld = [trilha(tr), LOCAL, ...(a.ia ? [] : [PESSOA]), { '@type': 'BlogPosting', headline: a.h1, description: a.description, abstract: a.resumo, inLanguage: 'pt-BR', datePublished: iso(a.date), dateModified: iso(a.updated || a.date), mainEntityOfPage: `${S.url}/artigos/${a.slug}`, image: S.url + '/img/compartilhar.jpg', articleSection: AREAS[a.area].nome, author: a.ia ? ref(LOCAL) : ref(PESSOA), publisher: ref(LOCAL), citation: (a.fontes || []).map((f) => f.url) }];
+  const ld = [trilha(tr), LOCAL, ...(a.ia ? [] : [PESSOA]), { '@type': 'BlogPosting', headline: a.h1, description: a.description, abstract: a.resumo, inLanguage: 'pt-BR', datePublished: iso(a.date), dateModified: iso(a.updated || a.date), mainEntityOfPage: `${S.url}/artigos/${a.slug}`, image: S.url + '/img/compartilhar.jpg?v=2', articleSection: AREAS[a.area].nome, author: a.ia ? ref(LOCAL) : ref(PESSOA), publisher: ref(LOCAL), citation: (a.fontes || []).map((f) => f.url) }];
   pub('/artigos/' + a.slug, interna(a, { tr, ld, tipo: 'article', artigo: a }), iso(a.updated || a.date));
 }
 fs.writeFileSync(OUT + '/404.html', layout({ rota: '/404', noindex: true, title: 'Página não encontrada', description: 'Endereço inexistente.', corpo: `<header class="cab"><div class="larg"><h1>Página não encontrada</h1><p class="resumo">O endereço mudou ou não existe. Veja as <a href="/servicos">áreas de atuação</a> ou os <a href="/artigos">artigos</a>.</p></div></header>` }));
