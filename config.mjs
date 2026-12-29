@@ -1,5 +1,5 @@
 export const S = {
-  dominioAtivo: false, // passar para true quando o DNS apontar para o GitHub Pages
+  dominioAtivo: true, // DNS aponta para o GitHub Pages desde 28/12/2026
   medicao: { ga4: '', origem: false }, // ga4: 'G-...' liga o Google Analytics com aviso; origem: true põe a página e a campanha na mensagem do WhatsApp
   paginasEm: '2026-12-28', // mudar quando o texto da home, de Áreas, O advogado ou Contato mudar
   url: 'https://gustavocamargo.adv.br',
