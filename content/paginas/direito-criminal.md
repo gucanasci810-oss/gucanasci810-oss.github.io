@@ -105,4 +105,4 @@ Questões de guarda, pensão e divórcio ligadas à situação são explicadas e
 
 ## Como falar com o escritório
 
-Informe o nome completo da pessoa, onde ela está e se já existe audiência marcada. O atendimento é presencial em Cotia/SP, com hora marcada, ou online. Os canais estão na página de [contato](/contato).
+Informe o nome completo da pessoa, onde ela está e se já existe audiência marcada. O atendimento é online, em todo o Brasil, ou presencial com hora marcada. Os canais estão na página de [contato](/contato).

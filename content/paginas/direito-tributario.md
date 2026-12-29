@@ -113,4 +113,4 @@ No Simples Nacional, a empresa pode recolher IBS e CBS na guia única ou pelo re
 
 ## Quais documentos enviar para análise?
 
-Envie a citação ou notificação completa, a certidão de dívida ativa, comprovantes de pagamento e acordos anteriores. Informe a data em que recebeu cada documento. Se a questão envolver renda ou patrimônio fora do Brasil, veja também [Direito Internacional](/direito-internacional). O atendimento é presencial em Cotia/SP, com hora marcada, ou online, pela página de [contato](/contato).
+Envie a citação ou notificação completa, a certidão de dívida ativa, comprovantes de pagamento e acordos anteriores. Informe a data em que recebeu cada documento. Se a questão envolver renda ou patrimônio fora do Brasil, veja também [Direito Internacional](/direito-internacional). O atendimento é online, em todo o Brasil, ou presencial com hora marcada, pela página de [contato](/contato).

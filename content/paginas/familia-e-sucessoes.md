@@ -2,7 +2,7 @@
 slug: familia-e-sucessoes
 title: Divórcio, guarda, pensão e inventário | Gustavo Camargo
 h1: Família e Sucessões
-description: Como funcionam divórcio em cartório ou na Justiça, guarda, pensão alimentícia, união estável, inventário e testamento. Atendimento em Cotia/SP e online.
+description: Como funcionam divórcio em cartório ou na Justiça, guarda, pensão alimentícia, união estável, inventário e testamento. Atendimento online.
 area: familia
 resumo: O divórcio pode ser feito em cartório quando há acordo, inclusive com filhos menores, desde que guarda, convivência e pensão já tenham sido resolvidas na Justiça. O inventário também pode ser feito em cartório quando os herdeiros concordam, com regras próprias se houver testamento ou menor de idade. Sem acordo, os dois seguem pela via judicial, e em qualquer caminho a presença de advogado é obrigatória.
 updated: 2026-12-28
@@ -110,4 +110,4 @@ A reforma do Código Civil, em discussão no Senado, pode alterar parte dessas r
 
 ## Como é o atendimento
 
-A conversa inicial serve para entender a família, os documentos existentes e o que já foi combinado. A partir daí, o advogado explica os caminhos possíveis e os riscos de cada um. O atendimento é presencial em Cotia/SP, com hora marcada, ou online. Para falar com o escritório, use a página de [contato](/contato).
+A conversa inicial serve para entender a família, os documentos existentes e o que já foi combinado. A partir daí, o advogado explica os caminhos possíveis e os riscos de cada um. O atendimento é online, em todo o Brasil, ou presencial com hora marcada. Para falar com o escritório, use a página de [contato](/contato).

@@ -115,4 +115,4 @@ Se o imóvel for colocado à venda, o inquilino tem preferência em igualdade de
 
 ## Documentos para a primeira conversa
 
-Separe o contrato e seus anexos, a matrícula do imóvel, comprovantes de pagamento e as mensagens importantes. O atendimento é presencial em Cotia/SP, com hora marcada, ou online, pela página de [contato](/contato).
+Separe o contrato e seus anexos, a matrícula do imóvel, comprovantes de pagamento e as mensagens importantes. O atendimento é online, em todo o Brasil, ou presencial com hora marcada, pela página de [contato](/contato).

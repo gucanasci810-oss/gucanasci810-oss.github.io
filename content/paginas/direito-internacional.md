@@ -14,7 +14,7 @@ faq:
   - p: "O escritório atua diretamente em outros países?"
     r: "A atuação própria é no Brasil. Quando é preciso praticar um ato perante autoridade ou tribunal estrangeiro, o trabalho é coordenado com profissional habilitado naquele país."
   - p: "Moro fora do Brasil. Posso ser atendido?"
-    r: "Sim. O atendimento é online para quem está no exterior ou em qualquer parte do Brasil, e presencial em Cotia/SP com hora marcada."
+    r: "Sim. O atendimento é online para quem está no exterior ou em qualquer parte do Brasil, e presencial com hora marcada."
   - p: "Um inventário brasileiro resolve os bens que estão fora do país?"
     r: "Não para a partilha dos bens em si. A Justiça brasileira cuida dos bens situados no Brasil, e os que estão no exterior seguem o procedimento do país onde se encontram."
 fontes:
