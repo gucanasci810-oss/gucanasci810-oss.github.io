@@ -1,0 +1,132 @@
+import fs from 'node:fs'; import path from 'node:path';
+import matter from 'gray-matter'; import { marked } from 'marked';
+import { S, AREAS, wa } from './config.mjs';
+const OUT = 'docs', esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const iso = (d) => (d instanceof Date ? d.toISOString() : String(d)).slice(0, 10);
+const br = (d) => { const [a, m, x] = iso(d).split('-'); return `${+x} de ${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][m - 1]} de ${a}`; };
+const id = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ler = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => { const { data, content } = matter(fs.readFileSync(path.join(dir, f), 'utf8')); return { ...data, slug: f.slice(0, -3), corpo: content }; }) : [];
+const paginas = ler('content/paginas');
+const artigos = ler('content/artigos').sort((a, b) => iso(b.date).localeCompare(iso(a.date)) || a.slug.localeCompare(b.slug));
+const md = (t) => {
+  const toc = [];
+  const html = marked.parse(t).replace(/<h2>(.*?)<\/h2>/g, (_, x) => { const k = id(x); toc.push([k, x]); return `<h2 id="${k}">${x}</h2>`; })
+    .replace(/<table>/g, '<div class="tabela"><table>').replace(/<\/table>/g, '</table></div>')
+    .replace(/<a href="(https?:[^"]+)"/g, '<a rel="noopener" href="$1"');
+  return { html, toc };
+};
+const LOCAL = {
+  '@type': 'LegalService', '@id': S.url + '/#escritorio', name: S.nome, legalName: S.razao, url: S.url + '/', image: S.url + '/img/gustavo-camargo.jpg', logo: S.url + '/icone-512.png',
+  telephone: S.tel, email: S.email, address: { '@type': 'PostalAddress', streetAddress: S.rua + ', ' + S.bairro, addressLocality: S.cidade, addressRegion: S.uf, postalCode: S.cep, addressCountry: 'BR' },
+  areaServed: [{ '@type': 'City', name: 'Cotia' }, { '@type': 'Country', name: 'Brasil' }], availableLanguage: ['pt-BR', 'en'],
+  founder: { '@id': S.url + '/#gustavo' }, sameAs: S.redes,
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Áreas de atuação', itemListElement: Object.values(AREAS).map((a) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: a.nome, url: `${S.url}/${a.slug}`, description: a.linha } })) },
+};
+const PESSOA = {
+  '@type': 'Person', '@id': S.url + '/#gustavo', name: S.pessoa, jobTitle: 'Advogado', url: S.url + '/sobre', image: S.url + '/img/gustavo-camargo.jpg', worksFor: { '@id': S.url + '/#escritorio' },
+  identifier: { '@type': 'PropertyValue', propertyID: 'OAB/SP', value: '547.232' }, alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Universidade Paulista (UNIP)' }, { '@type': 'EducationalOrganization', name: 'EBPós' }],
+  knowsLanguage: ['pt-BR', 'en', 'es', 'fr', 'it'], knowsAbout: Object.values(AREAS).map((a) => a.nome), sameAs: S.redes,
+};
+const ref = (o) => ({ '@id': o['@id'] });
+const trilha = (itens) => ({ '@type': 'BreadcrumbList', itemListElement: itens.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: S.url + u })) });
+const urls = [];
+const pub = (rota, html, mod) => {
+  const base = rota === '/' ? 'index' : rota.slice(1), arq = path.join(OUT, base + '.html');
+  fs.mkdirSync(path.dirname(arq), { recursive: true }); fs.writeFileSync(arq, html);
+  if (rota === '/artigos') fs.mkdirSync(path.join(OUT, 'artigos'), { recursive: true }), fs.writeFileSync(path.join(OUT, 'artigos/index.html'), html);
+  if (mod) urls.push([rota, mod]);
+};
+const MENU = [['/servicos', 'Áreas de atuação'], ['/sobre', 'O advogado'], ['/artigos', 'Artigos'], ['/contato', 'Contato']];
+const layout = ({ rota, title, description, corpo, ld = [], tipo = 'website', artigo, noindex }) => `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${S.url}${rota}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">`}
+<meta property="og:type" content="${tipo}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${S.nome}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${S.url}${rota}"><meta property="og:image" content="${S.url}/img/compartilhar.jpg"><meta name="twitter:card" content="summary_large_image">
+${artigo ? `<meta property="article:published_time" content="${iso(artigo.date)}"><meta property="article:modified_time" content="${iso(artigo.updated || artigo.date)}">` : ''}
+<meta name="theme-color" content="#0b1b2b"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/icone-180.png"><link rel="alternate" type="application/rss+xml" title="Artigos" href="/feed.xml">
+<link rel="preload" href="/fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/estilo.css">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script></head>
+<body><a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo"><div class="larg"><a class="marca" href="/" aria-label="${S.nome}, início"><img src="/img/emblema.png" alt="" width="46" height="43"><span><b>Gustavo Camargo</b><small>Advocacia</small></span></a>
+<details class="menu"><summary>Menu</summary><nav aria-label="Principal">${MENU.map(([u, n]) => `<a href="${u}"${rota === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></details>
+<nav class="nav" aria-label="Principal">${MENU.map(([u, n]) => `<a href="${u}"${rota === u ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></div></header>
+<main id="conteudo">${corpo}</main>
+<footer class="rodape"><div class="larg"><div><p class="rod-nome">${S.nome}</p><p>${S.pessoa}, ${S.oab}<br>${S.razao}</p></div>
+<div><h2>Áreas</h2><ul>${Object.values(AREAS).map((a) => `<li><a href="/${a.slug}">${a.nome}</a></li>`).join('')}</ul></div>
+<div><h2>Escritório</h2><ul><li><a href="/sobre">O advogado</a></li><li><a href="/artigos">Artigos</a></li><li><a href="/contato">Contato</a></li><li><a href="/politica-de-privacidade">Privacidade</a></li></ul></div>
+<div><h2>Contato</h2><address>${S.rua}<br>${S.bairro}, ${S.cidade}/${S.uf}<br>CEP ${S.cep}<br><a href="${wa('Olá, Dr. Gustavo. Vim pelo site.')}">WhatsApp ${S.telTexto}</a><br><a href="mailto:${S.email}">${S.email}</a></address></div></div>
+<p class="larg aviso">O conteúdo deste site é informativo e não substitui a análise do caso concreto.</p></footer></body></html>`;
+const contato = (t, txt, msg) => `<section class="chamada"><div class="larg"><div><h2>${t}</h2><p>${txt}</p></div><div class="acoes"><a class="botao" href="${wa(msg)}">Escrever no WhatsApp</a><a class="liga" href="/contato">Ver outros contatos</a></div></div></section>`;
+const faqHtml = (f) => f?.length ? `<section class="faq"><h2 id="perguntas">Perguntas frequentes</h2>${f.map((q) => `<h3>${esc(q.p)}</h3><p>${marked.parseInline(String(q.r))}</p>`).join('')}</section>` : '';
+const fontesHtml = (f) => f?.length ? `<section class="fontes"><h2 id="fontes">Fontes consultadas</h2><ul>${f.map((x) => `<li><a rel="noopener" href="${esc(x.url)}">${esc(x.nome)}</a></li>`).join('')}</ul></section>` : '';
+const item = (a) => `<li><a href="/artigos/${a.slug}"><h3>${esc(a.h1)}</h3></a><p>${esc(a.description)}</p><p class="meta">${AREAS[a.area].nome} · <time datetime="${iso(a.date)}">${br(a.date)}</time></p></li>`;
+const migalha = (t) => `<nav class="migalha" aria-label="Você está em">${t.slice(0, -1).map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join('<span>/</span>')}</nav>`;
+
+function interna(p, { tr, ld, tipo, artigo }) {
+  const { html, toc } = md(p.corpo), A = AREAS[p.area];
+  const filhas = paginas.filter((x) => x.pai === p.slug);
+  const rel = artigos.filter((a) => a.area === p.area && a.slug !== p.slug).slice(0, 4);
+  const nav = [...toc, ...(p.faq?.length ? [['perguntas', 'Perguntas frequentes']] : [])];
+  return layout({ rota: tr.at(-1)[1], title: p.title, description: p.description, tipo, artigo, ld,
+    corpo: `<article><header class="cab"><div class="larg">${migalha(tr)}<h1>${esc(p.h1 || p.title)}</h1>${p.resumo ? `<p class="resumo">${esc(p.resumo)}</p>` : ''}
+<p class="meta">${artigo ? `Publicado em <time datetime="${iso(p.date)}">${br(p.date)}</time>${iso(p.updated || p.date) !== iso(p.date) ? `, atualizado em <time datetime="${iso(p.updated)}">${br(p.updated)}</time>` : ''} · ${p.ia ? S.nome : `<a href="/sobre">${S.pessoa}</a>, ${S.oab}`}` : p.updated ? `Atualizado em <time datetime="${iso(p.updated)}">${br(p.updated)}</time>` : ''}</p></div></header>
+<div class="larg duas"><div class="texto">${html}${filhas.length ? `<h2 id="temas">Temas desta área</h2><ul class="temas">${filhas.map((f) => `<li><a href="/${f.slug}">${esc(f.h1)}</a><p>${esc(f.description)}</p></li>`).join('')}</ul>` : ''}${faqHtml(p.faq)}${fontesHtml(p.fontes)}
+${p.ia ? `<p class="nota">Este texto foi produzido com apoio de inteligência artificial a partir das fontes listadas acima, sob responsabilidade do escritório. Encontrou um erro? <a href="mailto:${S.email}">Avise por e-mail</a>.</p>` : ''}</div>
+<aside>${nav.length > 1 ? `<nav aria-label="Nesta página"><h2>Nesta página</h2><ul>${nav.map(([k, t]) => `<li><a href="#${k}">${t}</a></li>`).join('')}</ul></nav>` : ''}${A && artigo ? `<div><h2>Área relacionada</h2><p><a href="/${A.slug}">${A.nome}</a></p></div>` : ''}</aside></div>
+${rel.length ? `<section class="larg faixa"><h2>Artigos sobre ${A.nome}</h2><ul class="lista">${rel.map(item).join('')}</ul></section>` : ''}</article>
+${A ? contato('Conte o que está acontecendo', 'Conte em poucas linhas o que aconteceu e quando. Os documentos são pedidos depois, conforme o caso.', `Olá, Dr. Gustavo. Gostaria de falar sobre ${A.nome}.`) : ''}` });
+}
+
+fs.rmSync(OUT, { recursive: true, force: true }); fs.cpSync('static', OUT, { recursive: true });
+const hoje = artigos.reduce((m, a) => iso(a.updated || a.date) > m ? iso(a.updated || a.date) : m, '2026-12-28');
+
+pub('/', layout({ rota: '/', title: 'Gustavo Camargo | Advogado em Cotia/SP e online', description: 'Advogado em Cotia/SP com atendimento online em todo o Brasil: família e sucessões, criminal, imobiliário, tributário e causas internacionais.',
+  ld: [LOCAL, PESSOA, { '@type': 'WebSite', '@id': S.url + '/#site', url: S.url + '/', name: S.nome, inLanguage: 'pt-BR', publisher: ref(LOCAL) }],
+  corpo: `<section class="inicio"><div class="larg"><div><h1>Advogado em Cotia, com atendimento online em todo o Brasil</h1>
+<p class="resumo">Atuação em família e sucessões, criminal, imóveis e contratos, tributário e causas que envolvem mais de um país. A análise do caso é feita pelo próprio advogado.</p>
+<div class="acoes"><a class="botao" href="${wa('Olá, Dr. Gustavo. Vim pelo site e gostaria de falar sobre um caso.')}">Escrever no WhatsApp</a><a class="liga" href="#situacoes">Encontrar minha situação</a></div></div>
+<figure><img src="/img/gustavo-camargo.webp" srcset="/img/gustavo-camargo-436.webp 436w, /img/gustavo-camargo.webp 872w" sizes="(max-width:760px) 72vw, 400px" width="872" height="1090" alt="Gustavo Camargo, advogado, de terno azul-marinho" fetchpriority="high"><figcaption>Gustavo Camargo, ${S.oab}</figcaption></figure></div></section>
+<section class="larg situ" id="situacoes"><h2>O que está acontecendo?</h2><p class="intro">Escolha a frase mais próxima do seu caso para ver como funciona.</p>
+${Object.values(AREAS).map((a) => `<div class="linha"><div><h3><a href="/${a.slug}">${a.nome}</a></h3><p>${a.linha}</p></div><ul>${a.casos.map((c) => `<li><a href="/${a.slug}">${c}</a></li>`).join('')}</ul></div>`).join('')}</section>
+<section class="etapas"><div class="larg"><h2>Como funciona o atendimento</h2><ol><li><h3>Relato</h3><p>Você explica o que aconteceu por WhatsApp ou e-mail, com as datas principais.</p></li><li><h3>Análise</h3><p>O advogado pede os documentos necessários, aponta os prazos e diz o que falta saber.</p></li><li><h3>Proposta</h3><p>Você recebe por escrito o caminho sugerido, os riscos e os honorários.</p></li><li><h3>Condução</h3><p>Contratado o serviço, o andamento é informado em linguagem clara.</p></li></ol></div></section>
+<section class="larg faixa"><h2>Artigos recentes</h2><ul class="lista">${artigos.slice(0, 4).map(item).join('')}</ul><p><a class="liga" href="/artigos">Ver todos os artigos</a></p></section>
+${contato('Fale com o escritório', `Atendimento presencial com hora marcada na ${S.rua}, ${S.bairro}, ${S.cidade}/${S.uf}, e online para quem está em outra cidade ou país.`, 'Olá, Dr. Gustavo. Vim pelo site.')}` }), hoje);
+
+pub('/servicos', layout({ rota: '/servicos', title: 'Áreas de atuação | Gustavo Camargo Advocacia', description: 'Família e sucessões, criminal, imobiliário e contratos, tributário, internacional e migratório: veja o que cada área cobre.',
+  ld: [LOCAL, trilha([['Início', '/'], ['Áreas de atuação', '/servicos']])],
+  corpo: `<header class="cab"><div class="larg">${migalha([['Início', '/'], ['', '']])}<h1>Áreas de atuação</h1><p class="resumo">O escritório atende cinco áreas. Se o seu problema toca mais de uma, como um inventário com imóvel irregular ou imposto a pagar, a análise é feita em conjunto.</p></div></header><div class="larg situ">${Object.entries(AREAS).map(([k, a]) => { const f = paginas.filter((x) => x.pai === a.slug); return `<div class="linha"><div><h2 class="h3"><a href="/${a.slug}">${a.nome}</a></h2><p>${a.linha}</p></div><ul>${(f.length ? f.map((x) => `<li><a href="/${x.slug}">${esc(x.h1)}</a></li>`) : a.casos.map((c) => `<li><a href="/${a.slug}">${c}</a></li>`)).join('')}</ul></div>`; }).join('')}</div>${contato('Não sabe em qual área se encaixa?', 'Conte o que aconteceu. A classificação jurídica é trabalho do advogado.', 'Olá, Dr. Gustavo. Não sei em qual área meu caso se encaixa.')}` }), '2026-12-28');
+
+pub('/sobre', layout({ rota: '/sobre', title: 'Gustavo Camargo, advogado | OAB/SP 547.232', description: 'Quem é Gustavo Camargo: advogado inscrito na OAB/SP sob o nº 547.232, formação, idiomas, áreas de atuação e forma de atendimento.',
+  ld: [{ '@type': 'ProfilePage', url: S.url + '/sobre', mainEntity: PESSOA }, LOCAL, trilha([['Início', '/'], ['O advogado', '/sobre']])],
+  corpo: `<section class="inicio curto"><div class="larg"><div>${migalha([['Início', '/'], ['', '']])}<h1>Gustavo Camargo</h1><p class="resumo">Advogado inscrito na Ordem dos Advogados do Brasil, Seção São Paulo, sob o nº 547.232. Atende em Cotia/SP e online, em família e sucessões, criminal, imobiliário e contratos, tributário e direito internacional.</p></div><figure><img src="/img/gustavo-camargo.webp" width="872" height="1090" alt="Retrato de Gustavo Camargo"></figure></div></section>
+<div class="larg duas"><div class="texto"><h2>Forma de trabalho</h2><p>O escritório é individual: o advogado que analisa os documentos é o mesmo que orienta você e assina as peças.</p><p>Antes de qualquer proposta, o caso é lido com os documentos em mãos. A orientação vem por escrito, com o caminho sugerido, os riscos e o que depende de terceiros, como cartórios, juízes e órgãos públicos.</p>
+<h2>Formação</h2><ul><li>Bacharel em Direito pela Universidade Paulista (UNIP), 2026</li><li>MBA em Direito Internacional pela EBPós, 2026</li><li>Pós-graduações em Direito Tributário em andamento na Faculdade Legale</li><li>Estágio na Prefeitura de Cotia, setor de Licitações e Contratos, 2023</li></ul><h2>Idiomas</h2><p>Português, inglês fluente e espanhol, francês e italiano em nível intermediário.</p>
+<h2>Casos em outros países</h2><p>Quando o assunto depende da lei estrangeira, a parte que precisa ser praticada fora do Brasil é coordenada com profissional habilitado no país.</p><h2>Como conferir a inscrição</h2><p>A inscrição pode ser consultada no <a rel="noopener" href="https://cna.oab.org.br/">Cadastro Nacional dos Advogados</a>, da OAB, pelo nome ou pelo número 547232, seccional SP.</p></div><aside><div><h2>Áreas</h2><ul>${Object.values(AREAS).map((a) => `<li><a href="/${a.slug}">${a.nome}</a></li>`).join('')}</ul></div></aside></div>${contato('Fale com o escritório', 'Envie um resumo do caso por WhatsApp ou e-mail.', 'Olá, Dr. Gustavo. Vim pelo site.')}` }), '2026-12-28');
+
+pub('/contato', layout({ rota: '/contato', title: 'Contato | Gustavo Camargo Advocacia, Cotia/SP', description: 'WhatsApp, e-mail e endereço do escritório em Cotia/SP. Atendimento presencial com hora marcada e online para todo o Brasil e exterior.',
+  ld: [{ '@type': 'ContactPage', url: S.url + '/contato', about: ref(LOCAL) }, LOCAL, trilha([['Início', '/'], ['Contato', '/contato']])],
+  corpo: `<header class="cab"><div class="larg">${migalha([['Início', '/'], ['', '']])}<h1>Contato</h1><p class="resumo">O primeiro contato é por escrito. Escolha o assunto abaixo e o WhatsApp abre com a mensagem começada.</p></div></header><div class="larg duas"><div class="texto"><h2>Escolha o assunto</h2><ul class="assuntos">${Object.values(AREAS).map((a) => `<li><a href="${wa(`Olá, Dr. Gustavo. Meu assunto é ${a.nome}. O que aconteceu foi: `)}">${a.nome}<small>${a.linha}</small></a></li>`).join('')}<li><a href="${wa('Olá, Dr. Gustavo. Não sei em qual área meu caso se encaixa. O que aconteceu foi: ')}">Outro assunto<small>Conte o que aconteceu e o advogado indica o caminho.</small></a></li></ul>
+<h2>O que ajuda na análise</h2><ul><li>Um resumo com datas: o que aconteceu e quando.</li><li>Se recebeu citação, intimação ou notificação, a data em que ela chegou.</li><li>O número do processo, se já existir.</li></ul><p>Espere o pedido do advogado para enviar documentos, e não mande senhas nem dados bancários por mensagem.</p></div><aside><div><h2>Escritório</h2><address>${S.rua}<br>${S.bairro}, ${S.cidade}/${S.uf}<br>CEP ${S.cep}</address><p>Atendimento presencial somente com hora marcada.</p><p><a rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${S.rua}, ${S.cidade} - ${S.uf}, ${S.cep}`)}">Abrir no mapa</a></p></div><div><h2>Canais</h2><p><a href="${wa('Olá, Dr. Gustavo.')}">WhatsApp ${S.telTexto}</a><br><a href="mailto:${S.email}">${S.email}</a></p></div></aside></div>` }), '2026-12-28');
+
+pub('/artigos', layout({ rota: '/artigos', title: 'Artigos jurídicos em linguagem simples | Gustavo Camargo', description: 'Explicações sobre família, direito criminal, imóveis, tributos e direito internacional, com as fontes oficiais de cada tema.',
+  ld: [{ '@type': 'Blog', '@id': S.url + '/artigos#blog', url: S.url + '/artigos', name: 'Artigos', inLanguage: 'pt-BR', publisher: ref(LOCAL) }, LOCAL, trilha([['Início', '/'], ['Artigos', '/artigos']])],
+  corpo: `<header class="cab"><div class="larg">${migalha([['Início', '/'], ['', '']])}<h1>Artigos</h1><p class="resumo">Mudanças na lei e decisões recentes explicadas para quem não é da área, sempre com a fonte oficial.</p></div></header><div class="larg faixa">${Object.entries(AREAS).filter(([k]) => artigos.some((a) => a.area === k)).map(([k, a], i, t) => (i ? '' : t.length > 1 ? `<p class="filtro">Ir para: ${t.map(([kk, x]) => `<a href="#${kk}">${x.nome}</a>`).join(' ')}</p>` : '') + `<section><h2 id="${k}">${a.nome}</h2><ul class="lista">${artigos.filter((x) => x.area === k).map(item).join('')}</ul></section>`).join('')}</div>` }), hoje);
+
+for (const p of paginas) {
+  const pai = paginas.find((x) => x.slug === p.pai);
+  const tr = [['Início', '/'], ...(p.area ? [['Áreas de atuação', '/servicos']] : []), ...(pai ? [[AREAS[pai.area].nome, '/' + pai.slug]] : []), [p.h1 || p.title, '/' + p.slug]];
+  const ld = [trilha(tr), LOCAL, ...(p.area ? [{ '@type': 'Service', name: p.h1, description: p.resumo, url: `${S.url}/${p.slug}`, provider: ref(LOCAL), areaServed: 'BR' }] : [{ '@type': 'WebPage', name: p.title, url: `${S.url}/${p.slug}` }])];
+  pub('/' + p.slug, interna(p, { tr, ld, tipo: 'website' }), iso(p.updated || '2026-12-28'));
+}
+for (const a of artigos) {
+  const tr = [['Início', '/'], ['Artigos', '/artigos'], [a.h1, '/artigos/' + a.slug]];
+  const ld = [trilha(tr), LOCAL, ...(a.ia ? [] : [PESSOA]), { '@type': 'BlogPosting', headline: a.h1, description: a.description, abstract: a.resumo, inLanguage: 'pt-BR', datePublished: iso(a.date), dateModified: iso(a.updated || a.date), mainEntityOfPage: `${S.url}/artigos/${a.slug}`, image: S.url + '/img/compartilhar.jpg', articleSection: AREAS[a.area].nome, author: a.ia ? ref(LOCAL) : ref(PESSOA), publisher: ref(LOCAL), citation: (a.fontes || []).map((f) => f.url) }];
+  pub('/artigos/' + a.slug, interna(a, { tr, ld, tipo: 'article', artigo: a }), iso(a.updated || a.date));
+}
+fs.writeFileSync(OUT + '/404.html', layout({ rota: '/404', noindex: true, title: 'Página não encontrada', description: 'Endereço inexistente.', corpo: `<header class="cab"><div class="larg"><h1>Página não encontrada</h1><p class="resumo">O endereço mudou ou não existe. Veja as <a href="/servicos">áreas de atuação</a> ou os <a href="/artigos">artigos</a>.</p></div></header>` }));
+fs.writeFileSync(OUT + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, m]) => `<url><loc>${S.url}${u}</loc><lastmod>${m}</lastmod></url>`).join('\n')}\n</urlset>`);
+fs.writeFileSync(OUT + '/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Artigos | ${S.nome}</title><link>${S.url}/artigos</link><description>Direito em linguagem simples</description><language>pt-BR</language>${artigos.slice(0, 30).map((a) => `<item><title>${esc(a.h1)}</title><link>${S.url}/artigos/${a.slug}</link><guid>${S.url}/artigos/${a.slug}</guid><pubDate>${new Date(iso(a.date) + 'T12:00:00Z').toUTCString()}</pubDate><description>${esc(a.description)}</description></item>`).join('')}</channel></rss>`);
+fs.writeFileSync(OUT + '/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${S.url}/sitemap.xml\n`);
+fs.writeFileSync(OUT + '/llms.txt', `# ${S.nome}\n\n> Escritório de ${S.pessoa}, advogado, ${S.oab}, em ${S.cidade}/${S.uf}, com atendimento online em todo o Brasil. ${S.rua}, ${S.bairro}, CEP ${S.cep}. WhatsApp ${S.telTexto}.\n\n## Áreas\n${Object.values(AREAS).map((a) => `- [${a.nome}](${S.url}/${a.slug}): ${a.linha}`).join('\n')}\n\n## Artigos\n${artigos.map((a) => `- [${a.h1}](${S.url}/artigos/${a.slug}): ${a.description}`).join('\n')}\n`);
+fs.writeFileSync(OUT + '/.nojekyll', ''); if (S.dominioAtivo) fs.writeFileSync(OUT + '/CNAME', 'gustavocamargo.adv.br\n');
+console.log(`${urls.length} páginas, ${artigos.length} artigos`);

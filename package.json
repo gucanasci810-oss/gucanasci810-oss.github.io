@@ -1,0 +1,1 @@
+{"name":"site-gustavo-camargo","private":true,"type":"module","scripts":{"build":"node build.mjs","check":"node check.mjs"},"dependencies":{"marked":"^18.0.0","gray-matter":"^4.0.3"}}
