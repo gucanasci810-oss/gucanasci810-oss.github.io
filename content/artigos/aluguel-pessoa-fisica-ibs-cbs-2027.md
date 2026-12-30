@@ -80,7 +80,7 @@ O Imposto de Renda sobre o aluguel continua a existir, separado desses tributos.
 
 ## Contrato antigo tem regra própria?
 
-Pode ter. O contribuinte com contrato por prazo determinado, assinado até 16 de janeiro de 2025, pode optar por pagar 3,65% sobre o valor bruto recebido. A lei exige prova da data, como firma reconhecida ou assinatura eletrônica. No aluguel residencial, a opção vale até o fim do prazo original ou até 31 de dezembro de 2028, o que vier primeiro.
+Pode ter. O contribuinte com contrato por prazo determinado, assinado até 16 de janeiro de 2025, pode optar por pagar 3,65% sobre o valor bruto recebido. A lei exige prova da data, como firma reconhecida ou assinatura eletrônica. No aluguel residencial, a opção vale até o fim do prazo original ou até 31 de dezembro de 2028, o que vier primeiro. No aluguel comercial, vale pelo prazo original e há exigências adicionais sobre registro ou entrega do contrato ao fisco.
 
 A escolha não pode ser desfeita, impede o uso de créditos e elimina o desconto mensal. Em 2027, a regra comum pode resultar em valor menor. Vale fazer a conta para todo o período antes de decidir.
 
