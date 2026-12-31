@@ -1,6 +1,6 @@
 # Rotina diária do blog
 
-Uma execução por dia. Resultado esperado: no máximo UM rascunho novo, bom e conferido, que só vai ao ar com o ok do advogado. Dia sem pauta boa termina sem rascunho.
+Uma execução por dia. Resultado esperado: no máximo UM artigo novo, bom e conferido. Desde 31/12/2026, por autorização do advogado, ele é publicado sem pedir ok, desde que passe na conferência no fidelia (etapa 8). Dia sem pauta boa termina sem artigo.
 
 1. **Preparar.** Clonar o repositório, `npm ci`, ler `CONTEUDO.md` e listar `content/artigos` (títulos, áreas e datas).
 2. **Pauta.** Buscar notícias jurídicas dos últimos 10 dias em fontes oficiais (STF, STJ, TJSP, CNJ, Planalto, Receita Federal, gov.br, AIMA, Ministero dell'Interno). Priorizar a área que está há mais tempo sem artigo. Escolher um fato que mude algo prático para uma pessoa comum e que ainda não esteja no site. Se o assunto já existe, atualizar o artigo existente (mudar `updated`) em vez de criar outro.
@@ -9,9 +9,9 @@ Uma execução por dia. Resultado esperado: no máximo UM rascunho novo, bom e c
 4. **Escrever.** `content/artigos/<slug>.md`, 600 a 1.000 palavras, no formato de `CONTEUDO.md`, com `ia: true`, `date` e `updated` do dia, 3 a 5 perguntas no `faq` e ao menos 2 fontes, uma delas primária. Precisa trazer algo além da notícia: quem é afetado, o que fazer, quais documentos separar, o que ainda não está definido. Ligar para a página da área e para um artigo relacionado, se houver.
 5. **Revisar em separado.** Reler como quem não escreveu: cada afirmação tem apoio na fonte aberta? Há promessa, preço, urgência, "especialista", nome de parte ou caso identificável? Não citar pessoa física envolvida em processo. Violência sexual, crianças, suicídio e crimes violentos: não subir ao repositório, que é público; mostrar o texto só na conversa com o advogado. Na dúvida, cortar o trecho; se o ponto central ficou em dúvida, não publicar.
 6. **Validar.** `node build.mjs && node check.mjs`. Com erro, corrigir; se persistir, não publicar. AVISO de termo sensível precisa ser resolvido ou justificado.
-7. **Guardar o rascunho.** Criar a branch `rascunho/<slug>`, commit só de `content/` (mensagem `Artigo: <título>`) e push dessa branch. Nada vai para a `main` nesta etapa. Nunca alterar visual, páginas de área, configuração ou artigos assinados pelo advogado (sem `ia: true`).
-8. **Pedir o ok.** Mostrar ao advogado o título, o texto completo e as fontes, em até uma tela de explicação, com o que merece conferência. Encerrar com a pergunta se pode publicar. Sem pauta boa, dizer isso em uma frase.
-9. **Publicar só depois do sim dele, na conversa.** Começar com `git pull --rebase origin main`. Aplicar os ajustes pedidos, juntar o artigo à `main`, rodar `node build.mjs && node check.mjs`, commit de `content/` e `docs/`, push na `main`, apagar a branch do rascunho e informar o link.
+7. **Guardar o rascunho.** Criar a branch `rascunho/<slug>`, commit só de `content/` (mensagem `Artigo: <título>`) e push dessa branch. Nada vai para a `main` antes da etapa 8. Nunca alterar visual, páginas de área, configuração ou artigos assinados pelo advogado (sem `ia: true`).
+8. **Conferir no fidelia.** Com o texto pronto, conferir cada lei, prazo, número e decisão nas ferramentas do fidelia: ler o texto da norma ou do julgado e passar o artigo em `conferir_citacoes`. Norma estrangeira que o conferidor não reconhece deve ser lida na publicação oficial com `portais_ler`. Corrigir ou cortar o que não bater. Se o fidelia estiver fora do ar ou um ponto central não for confirmado, não publicar: deixar na branch e avisar o advogado, dizendo o que faltou.
+9. **Publicar.** Passou na etapa 8, publicar sem perguntar. Começar com `git pull --rebase origin main`, juntar o artigo à `main`, rodar `node build.mjs && node check.mjs`, commit de `content/` e `docs/`, push na `main`, apagar a branch do rascunho e informar o link, as fontes e o que foi conferido. Continuam só na conversa, sem publicar, os temas sensíveis da etapa 5. Rascunhos anteriores a 31/12/2026 só são publicados se o advogado pedir.
 
 ## Temas pendentes (atualizar o artigo quando mudar)
 
